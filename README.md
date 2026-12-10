@@ -1,96 +1,169 @@
-# MCQ Solver AI - Browser Extension (Chrome & Edge)
+<div align="center">
 
-A clean, professional, stealthy, and highly educational Browser Extension (fully compatible with Google Chrome and Microsoft Edge) designed to help students solve online MCQs. It automatically reads questions from the screen, processes them using state-of-the-art AI (Gemini Flash, Groq, ChatGPT), and displays the answer with a clear, educational justification in a camouflaged floating popup.
+<img src="icons/logo.png" alt="MCQ Solver AI Logo" width="116" />
 
-## Features
+# MCQ Solver AI
 
-### 🤖 AI & Solving
-- **Multimodal AI Fallback Engine**: Solves questions using a resilient chain — `Gemini 2.5 Flash` → `Groq Llama 4 Scout (Vision)` → `Groq Llama 3.3 70B`. If one service is busy or down, it automatically tries the next.
-- **Multimodal Extraction**: Combines DOM text extraction + live screenshot for the most accurate context. Falls back to image-only or text-only if needed.
-- **Intelligent DOM Parsing**: Detects question text and answer options directly from the page structure (supports Google Forms, Canvas, Moodle, Sarthaks, Selfstudys, and more).
-- **Educational Justifications**: Every answer comes with a concise 50–80 word explanation of *why* the option is correct to support actual learning.
-- **Confidence Indicator**: Displays an AI confidence score (color-coded: 🟢 High / 🟡 Medium / 🔴 Low) so you know when to double-check manually.
-- **Auto-Solve on Page Load**: Optionally detects and solves a question automatically when you open a quiz page (disabled by default, can be turned on in Settings).
+**Intelligent, Stealth-Ready Browser Assistant for Solving Online Multiple-Choice Questions**
 
-### 🔄 Answer Management
-- **Recheck Button**: Re-queries the AI for the same question to get a second opinion or resolve a low-confidence answer.
-- **Check Current Question Button**: Triggers a fresh solve of whatever is currently visible on screen, without needing to close and reopen.
-- **Answer History**: Tracks the last 20 solved questions in the popup with timestamps, question titles, and answers. Includes a **Clear All** button to wipe history and reset the question counter.
-- **Question Numbering**: Assigns a sequential `Q1, Q2, Q3...` number to each unique question across a session for easy tracking.
-- **Smart Caching**: Saves AI answers locally per question to avoid duplicate API calls and save time/quota.
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-2563eb?style=for-the-badge&logo=googlechrome&logoColor=white)](manifest.json)
+[![Browser Support](https://img.shields.io/badge/Chrome%20%7C%20Edge-Compatible-0ea5e9?style=for-the-badge&logo=microsoftedge&logoColor=white)](#-installation)
+[![AI Engine](https://img.shields.io/badge/AI-Gemini%202.5%20%2B%20Groq-6366f1?style=for-the-badge)](#-ai-pipeline--architecture)
+[![Version](https://img.shields.io/badge/Version-1.0-10b981?style=for-the-badge)](manifest.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=for-the-badge)](LICENSE)
 
-### 🪟 Floating Popup UI
-- **Draggable Floating Popup**: The answer panel can be freely dragged anywhere on the screen and stays out of your way.
-- **Minimize to Bubble**: Click the `−` button to collapse the popup into a small floating logo bubble. Click the bubble to restore the full panel.
-- **Shadow DOM Isolation**: The popup is injected inside a Shadow DOM so the host page's CSS can never break or interfere with it.
-- **Stealth Mode**: Makes the popup smaller and semi-transparent so it blends in with the page. It fully appears on hover.
+<p align="center">
+  <a href="#-features">Features</a> &bull;
+  <a href="#-ai-pipeline--architecture">Architecture</a> &bull;
+  <a href="#-installation">Installation</a> &bull;
+  <a href="#-api-key-setup">API Setup</a> &bull;
+  <a href="#-how-to-use">How to Use</a> &bull;
+  <a href="#-project-structure">Structure</a> &bull;
+  <a href="#-author">Author</a>
+</p>
 
-### 🛡️ Anti-Cheat Bypass (Always Active when Extension is ON)
-- **Always Copy**: Re-enables right-click, copy, cut, and paste on pages that block them — so you can always copy question text, regardless of how strict the platform is.
-- **Always Active Tab**: Hides tab-switch and window-blur events from exam platforms. The page never "knows" you switched tabs or focused another window.
-- **Unlock Copy & Selection**: Toggleable option in Settings to restore right-click, copy, and CSS `user-select` on restricted pages without interfering with keyboard input.
+</div>
 
-### ⚙️ Controls & Settings
-- **On/Off Toggle**: Instantly enables or disables the entire extension from the popup. When OFF — the AI solver, page unlock, and auto-solve are all completely deactivated.
-- **Grayscale Icon**: The toolbar icon turns gray when the extension is disabled, giving a clear visual status at a glance.
-- **Bring-Your-Own-Key (BYOK) & Key Verification**: Users enter their own free Gemini and/or Groq API keys in Settings and can verify connectivity with one click.
-- **Keyboard Shortcut**: Press `Ctrl+Shift+Q` (or `Cmd+Shift+Q` on Mac) from any quiz page to instantly trigger the solver.
-- **Right-Click Context Menu**: Right-click anywhere on a page and select **"Solve MCQ with AI"** as an alternative trigger.
-- **Settings Page**: Dedicated options page for managing API keys, verifying connections, clearing cache, and toggling behavior preferences.
+---
 
-## Setup & Configuration (Adding API Keys)
+## Overview
 
-To bypass global rate limits and support unlimited students, the extension uses a Bring-Your-Own-Key (BYOK) approach:
+**MCQ Solver AI** is a lightweight, zero-dependency **Manifest V3** extension for **Google Chrome** and **Microsoft Edge**. It captures multiple-choice questions directly from the active tab—combining structured DOM parsing with live viewport screenshots—and solves them through a resilient **Gemini + Groq** multimodal AI pipeline.
 
-### Student Setup (How to add your API Key)
-To use this extension, you need a free API key from Google Gemini. Follow these exact steps:
+Answers, confidence scores, and concise explanations appear inside an isolated **Shadow DOM** floating panel that stays completely immune to host-page CSS interference.
 
-1. **Get your free Gemini API Key:**
-   - Go to [Google AI Studio](https://aistudio.google.com/app/apikey).
-   - Sign in with your Google Account.
-   - Click the **"Create API key"** button.
-   - Copy the generated API key (it starts with `AIza...`).
-2. **Add the key to the extension:**
-   - Click the **MCQ Solver AI** extension icon in your Chrome toolbar.
-   - Click the **⚙️ Settings** button at the bottom of the popup.
-   - Paste your copied key into the **Google Gemini API Key** field.
-   - Click **Save Settings**.
-   - *Note: Your key is stored securely in your own browser's synced storage.*
+---
 
-### Developer Fallback Setup (Optional for testing)
-If you wish to bundle a default fallback key for local testing, keys are prioritized from a local file ignored by Git:
-1. Navigate to the `background/` folder.
-2. Rename `config.sample.js` to `config.js`.
-3. Insert your API keys inside `config.js`.
+## ✨ Features
 
-## Installation
+| Category | Capabilities |
+| :--- | :--- |
+| **Multimodal AI Fallback** | Routes requests through **Gemini 2.5 Flash** (primary) → **Groq Llama 4 Scout Vision** → **Groq Llama 3.3 70B**, ensuring high uptime even during rate limits. |
+| **Smart Question Extraction** | Reads highlighted text first, then parses quiz DOM structures (`.question`, `.qtext`, `.que`, ARIA `radiogroup`, Google Forms, radio/checkbox groups), paired with a live JPEG screenshot. |
+| **Shadow DOM Floating UI** | Renders inside an isolated `#mcq-solver-host` shadow root—draggable, viewport-clamped, minimizable to a floating badge, and free from blocking `alert()` or `confirm()` dialogs. |
+| **Stealth & Learning UX** | Optional **Stealth Mode** (compact translucent card that clarifies on hover), color-coded confidence badges (`≥80%` green, `60–79%` amber, `<60%` red), and 50–80 word justifications. |
+| **Interactive History & Cache** | Stores the last 20 solved questions (`Q1`, `Q2`, …) with FNV-1a hashed local caching, instant **Recheck**, and expandable past explanations directly inside the popup. |
+| **Built-In Key Verification** | Bring-Your-Own-Key (**BYOK**) setup with password visibility toggles and one-click **Verify** checks against Gemini and Groq endpoints from the Settings page. |
+| **Copy & Selection Unlock** | Toggleable **Unlock Copy & Text Selection** mode restores right-click, copy/paste, and `user-select` without breaking form inputs or keyboard typing. |
+| **Instant Status Control** | One-click **Active / Paused** switch in the popup dynamically switches the toolbar icon between full color and dimmed grayscale. |
 
-### For Google Chrome (Unpacked)
-1. Open Google Chrome and navigate to `chrome://extensions/`.
-2. Turn on **"Developer mode"** using the toggle switch in the top right corner.
-3. Click the **"Load unpacked"** button in the top left.
-4. Select the extension folder containing `manifest.json`.
-5. The **MCQ Solver AI** extension will now appear in your list of extensions. Pin it to your toolbar for easy access!
+---
 
-### For Microsoft Edge (Unpacked)
-1. Open Microsoft Edge and navigate to `edge://extensions/`.
-2. Turn on the **"Developer mode"** toggle switch on the bottom left corner.
-3. Click the **"Load unpacked"** button in the top right / main screen.
-4. Select the extension folder containing `manifest.json`.
-5. Pin the extension to your toolbar.
+## 🧠 AI Pipeline & Architecture
 
-*Note: For the official Microsoft Edge store version, you can zip the contents of the `edge extension` folder and submit it to the Microsoft Partner Center.*
+```mermaid
+flowchart LR
+    A["Trigger<br/>(Popup / Ctrl+Shift+Q / Context Menu)"] --> B["Extract Context<br/>(Selection / DOM + Tab Screenshot)"]
+    B --> C{"FNV-1a Cache Hit?"}
+    C -- "Yes (unless Recheck)" --> G["Render Shadow DOM Card"]
+    C -- "No" --> D["1. Gemini 2.5 Flash<br/>(25s timeout + rate guard)"]
+    D -- "Success" --> F["Normalize JSON & Save History"]
+    D -- "Fallback" --> E["2. Groq Llama 4 Scout (Vision)<br/>→ 3. Groq Llama 3.3 70B"]
+    E --> F
+    F --> G
+```
 
-## How to Use
+---
 
-1. Navigate to a page containing a Multiple Choice Question (e.g., Google Forms, Canvas, Moodle).
-2. You can trigger the AI solver in three ways:
-   - Click the **Extension Icon** in the toolbar and click **"Press here to solve"**.
-   - Press the keyboard shortcut: **`Ctrl+Shift+Q`**.
-   - Right-click anywhere on the page and select **"Solve MCQ with AI"**.
-3. *If the DOM extraction fails*, you can highlight the text of the question with your mouse and trigger the solver again.
-4. The AI will process the question and a floating, draggable popup will appear in the top right corner of the page containing the answer and justification.
+## 🚀 Installation
 
-## Disclaimer
+### Google Chrome / Microsoft Edge (Load Unpacked)
 
-**Educational Purposes Only**: This extension is meant to be used as a study aide. It provides justifications to help you learn why an option is correct. Please use responsibly and abide by your institution's academic integrity policies.
+1. **Clone or download** this repository:
+   ```bash
+   git clone https://github.com/Iampattanayak/MCQ-solver-extension.git
+   ```
+2. Open your browser's Extensions page:
+   - **Chrome:** `chrome://extensions/`
+   - **Edge:** `edge://extensions/`
+3. Enable **Developer mode**.
+4. Click **Load unpacked** and select the folder containing [`manifest.json`](manifest.json).
+5. Pin **MCQ Solver AI** to your browser toolbar.
+
+---
+
+## 🔑 API Key Setup
+
+MCQ Solver AI runs directly from your browser using your own free API keys—no middleman server, no shared rate limits, and complete privacy.
+
+### Option A: Configure in Extension Settings (Recommended)
+1. Click the **MCQ Solver AI** icon in the toolbar and select **Settings** (or right-click the extension icon → **Options**).
+2. Generate a free key from either or both providers:
+   - **Primary (Gemini):** [Google AI Studio API Keys](https://aistudio.google.com/app/apikey) (`AIzaSy...`)
+   - **Fallback (Groq):** [Groq Console API Keys](https://console.groq.com/keys) (`gsk_...`)
+3. Paste your key(s), click **Verify** to confirm live connectivity, and click **Save Settings**.
+
+### Option B: Local Developer Config (Optional)
+For local testing without entering keys via UI:
+1. Navigate to [`background/`](background/).
+2. Copy [`config.sample.js`](background/config.sample.js) to `background/config.js` (ignored by `.gitignore`).
+3. Insert your keys inside `API_KEYS`.
+
+---
+
+## 🎯 How to Use
+
+| Action | Windows / Linux | macOS | Notes |
+| :--- | :--- | :--- | :--- |
+| **Solve via Shortcut** | `Ctrl + Shift + Q` | `Cmd + Shift + Q` | Captures visible tab immediately and solves |
+| **Solve via Popup** | Click toolbar icon → **Solve Question on Page** | Same | Works on any `http://`, `https://`, or `file://` page |
+| **Solve via Context Menu** | Right-click page → **Solve MCQ with AI** | Same | Tip: highlight question text first for best accuracy |
+
+> [!TIP]
+> If an exam page embeds text inside an image or canvas, simply trigger the solver—the multimodal screenshot capture reads the visual question automatically.
+
+### Preferences Available in Settings
+- **Stealth Mode** *(Default: ON)* — Compact, semi-transparent floating card that turns opaque on hover.
+- **Auto-Detect & Solve** *(Default: OFF)* — Automatically triggers solving when an MCQ structure is detected on page load.
+- **Unlock Copy & Text Selection** *(Default: ON)* — Restores right-click, copy, and text selection while scoping tab-blur guards strictly to `window`/`document`.
+
+---
+
+## 📁 Project Structure
+
+```text
+MCQ-solver-extension/
+├── manifest.json                 # Manifest V3 config, permissions, shortcuts, icons
+├── background/
+│   ├── background.js             # Service worker: AI fallback chain, caching, screenshot, icon state
+│   └── config.sample.js          # Optional local API key template
+├── content/
+│   └── content.js                # DOM parser, safe copy unlock, Shadow DOM floating UI & bubble
+├── popup/
+│   ├── index.html                # Extension toolbar popup markup
+│   ├── popup.css                 # Popup design tokens & component styles
+│   └── popup.js                  # Toggle state, trigger delivery, interactive history
+├── options/
+│   ├── index.html                # Settings page markup
+│   ├── options.css               # Settings page layout & styling
+│   └── options.js                # Key visibility, live API verification, preference persistence
+├── icons/
+│   ├── logo.png                  # High-res 256×256 brand icon
+│   ├── icon16.png                # Toolbar 16×16 icon
+│   ├── icon32.png                # HiDPI 32×32 icon
+│   ├── icon48.png                # Extensions manager 48×48 icon
+│   └── icon128.png               # Store / detail 128×128 icon
+├── LICENSE                       # MIT License
+└── README.md
+```
+
+---
+
+## ⚠️ Educational Disclaimer
+
+> **For Learning & Study Support Only:** MCQ Solver AI is built to help students understand concepts through step-by-step justifications and confidence feedback. Always verify critical answers manually and abide by your institution's academic integrity policies.
+
+---
+
+## 👤 Author
+
+**Akash Pattanayak**
+
+[![GitHub](https://img.shields.io/badge/GitHub-iampattanayak-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/iampattanayak)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-akashpattanayak2006-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/akashpattanayak2006/)
+
+---
+
+<div align="center">
+  <sub>Licensed under the <a href="LICENSE">MIT License</a> &copy; 2026 Akash Pattanayak</sub>
+</div>
