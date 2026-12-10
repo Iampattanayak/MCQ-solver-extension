@@ -1,0 +1,12 @@
+# Ignore API keys and local config
+background/config.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test scripts
+*.ps1
+
+# Local documentation
+Project Architecture How it works.md

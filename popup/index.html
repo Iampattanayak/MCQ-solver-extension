@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCQ Solver AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <img src="../icons/logo.png" alt="MCQ Solver AI Logo" class="brand-logo">
+        <div class="brand-text">
+          <h1>MCQ Solver AI</h1>
+          <div class="status-pill" id="statusPill">
+            <span class="status-dot"></span>
+            <span id="statusLabel">Active</span>
+          </div>
+        </div>
+      </div>
+
+      <label class="toggle-switch" title="Enable or disable MCQ Solver AI">
+        <input type="checkbox" id="activationToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div id="apiKeyBanner" class="callout callout-warning hidden" role="alert">
+      <div class="callout-content">
+        <strong>API key required</strong>
+        <span>Add a free Gemini or Groq key in Settings to start solving.</span>
+      </div>
+      <button id="bannerSettingsBtn" class="callout-action" type="button">Setup</button>
+    </div>
+
+    <div id="inlineAlert" class="callout callout-error hidden" role="alert">
+      <span id="inlineAlertText" class="callout-text"></span>
+      <button id="inlineAlertClose" class="callout-close" type="button" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <main class="main-content">
+      <section class="action-card">
+        <button id="solveBtn" class="primary-btn" type="button">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+          </svg>
+          <span id="solveBtnText">Solve Question on Page</span>
+        </button>
+
+        <div class="shortcut-row">
+          <span>Shortcut:</span>
+          <kbd id="shortcutKbd">Ctrl + Shift + Q</kbd>
+          <span class="dot-sep">&bull;</span>
+          <span>Right-click menu</span>
+        </div>
+      </section>
+
+      <section class="history-section">
+        <div class="history-header">
+          <div class="history-title-wrap">
+            <h2>Recent History</h2>
+            <span id="historyCount" class="count-badge hidden">0</span>
+          </div>
+
+          <div class="clear-controls" id="clearControls">
+            <button id="clearHistoryBtn" class="ghost-danger-btn hidden" type="button">Clear All</button>
+            <div id="clearConfirmGroup" class="confirm-group hidden">
+              <button id="confirmClearBtn" class="confirm-yes-btn" type="button">Clear</button>
+              <button id="cancelClearBtn" class="confirm-no-btn" type="button">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="history-caption" id="historyCaption">
+          Questions are numbered in the order you solve them. Click any item to view its explanation.
+        </p>
+
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span class="footer-version">Version 1.0</span>
+      <button id="optionsBtn" class="footer-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Settings</span>
+      </button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
