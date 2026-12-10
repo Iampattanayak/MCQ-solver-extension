@@ -10,7 +10,7 @@
 [![Browser Support](https://img.shields.io/badge/Chrome%20%7C%20Edge-Compatible-0ea5e9?style=for-the-badge&logo=microsoftedge&logoColor=white)](#-installation)
 [![AI Engine](https://img.shields.io/badge/AI-Gemini%202.5%20%2B%20Groq-6366f1?style=for-the-badge)](#-ai-pipeline--architecture)
 [![Version](https://img.shields.io/badge/Version-1.0-10b981?style=for-the-badge)](manifest.json)
-[![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=for-the-badge)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-GNU%20AGPLv3-0f172a?style=for-the-badge&logo=gnu&logoColor=white)](https://www.gnu.org/licenses/agpl-3.0)
 
 <p align="center">
   <a href="#-features">Features</a> &bull;
@@ -143,7 +143,7 @@ MCQ-solver-extension/
 │   ├── icon32.png                # HiDPI 32×32 icon
 │   ├── icon48.png                # Extensions manager 48×48 icon
 │   └── icon128.png               # Store / detail 128×128 icon
-├── LICENSE                       # MIT License
+├── LICENSE                       # GNU AGPL v3 License
 └── README.md
 ```
 
@@ -165,5 +165,5 @@ MCQ-solver-extension/
 ---
 
 <div align="center">
-  <sub>Licensed under the <a href="LICENSE">MIT License</a> &copy; 2026 Akash Pattanayak</sub>
+  <sub>Licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0">GNU Affero General Public License v3.0 (AGPL-3.0)</a> &copy; 2026 Akash Pattanayak</sub>
 </div>
